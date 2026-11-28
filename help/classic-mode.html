@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classic mode: a wiki like Confluence - DesktopWiki</title>
+  <meta name="description" content="Hide DesktopWiki&#39;s own extras, so the wiki looks and works more like plain Confluence.">
+  <link rel="canonical" href="https://desktopwiki.com/help/classic-mode.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DesktopWiki">
+  <meta property="og:title" content="Classic mode: a wiki like Confluence - DesktopWiki">
+  <meta property="og:description" content="Hide DesktopWiki&#39;s own extras, so the wiki looks and works more like plain Confluence.">
+  <meta property="og:url" content="https://desktopwiki.com/help/classic-mode.html">
+  <meta property="og:image" content="https://desktopwiki.com/features/img/wiki-light.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="DesktopWiki&#39;s Household space with its page tree and the page The furnace.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Classic mode: a wiki like Confluence - DesktopWiki">
+  <meta name="twitter:description" content="Hide DesktopWiki&#39;s own extras, so the wiki looks and works more like plain Confluence.">
+  <meta name="twitter:image" content="https://desktopwiki.com/features/img/wiki-light.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://desktopwiki.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Help",
+      "item": "https://desktopwiki.com/help/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Classic mode: a wiki like Confluence",
+      "item": "https://desktopwiki.com/help/classic-mode.html"
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="../dw-logo-96.png">
+  <link rel="apple-touch-icon" href="../dw-logo-180.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    // Set the theme before the page draws, so it never flashes the wrong one.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="../theme.js" defer></script>
+</head>
+<body>
+  <!-- Written by tools/Build-HelpSite.ps1 in the desktopwiki repository from src/DesktopWiki/web/help/articles.json. Change the article there, not here. -->
+  <header class="hero hero-small">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="../">
+          <img src="../dw-logo-96.png" width="40" height="40" alt="">
+          <span>DesktopWiki</span>
+        </a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+          <span class="icon" aria-hidden="true">&#9790;</span><span class="label">Dark mode</span>
+        </button>
+      </div>
+      <p class="crumb"><a href="./">Help</a> &rsaquo; Classic mode: a wiki like Confluence</p>
+      <h1>Classic mode: a wiki like Confluence</h1>
+      <p class="lede lede-under">Hide DesktopWiki&#39;s own extras, so the wiki looks and works more like plain Confluence.</p>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <p class="muted">Last updated Nov 28, 2026</p>
+    <p>Classic mode hides DesktopWiki's own additions, so the wiki looks and works more like plain Confluence. It's yours alone: what you hide changes only your own menus, sidebar, search and help. Nothing is deleted, and pages still open from their links.</p><h2>Turn it on</h2><ol><li>Open your profile picture's menu and choose <strong>Your account</strong>.</li><li>Choose <strong>Classic mode</strong>.</li><li>Check what to hide: <strong>Classic look</strong> (DesktopWiki's own buttons on the top bar and on pages), <strong>Classic menus</strong> (menu items Confluence doesn't have), <strong>Hide DesktopWiki's extras</strong> (Homepage, Notes, Offline pages and Vaults) or <strong>Hide home features</strong> (Bills, Chores, Home inventory, Network and Recipes).</li><li>Choose <strong>Save</strong>.</li></ol><h2>Pick item by item</h2><p>Open <strong>Advanced classic options</strong> to turn each item on or off on its own. A choice above checks all of its items, and shows part checked when only some are.</p><h2>For admins: everyone's default</h2><p><strong>Configuration &rarr; Classic mode</strong> sets what's hidden for everyone who hasn't picked their own. Each person can still change it, and <strong>Use the wiki's default</strong> on their own page goes back to yours.</p>
+    <p>Still stuck? Write to <a href="mailto:support@desktopwiki.com">support@desktopwiki.com</a>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
+      <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7148a318f96e41529fcc2a9a115c41bf"}'></script>
+</body>
+</html>

@@ -53,6 +53,8 @@
     .empty { color: var(--muted); font-size: 0.9rem; padding: 8px 0; }
     td.partial { color: var(--muted); font-style: italic; }
     .panel .tablewrap { margin-top: 8px; }
+    td.wrapcell { white-space: normal; overflow-wrap: anywhere; min-width: 180px; }
+    a { color: var(--accent); }
     #error { color: #c42b1c; }
     details summary { cursor: pointer; }
     details ul { color: var(--muted); font-size: 0.88rem; max-width: 75ch; }
@@ -130,6 +132,51 @@
       </div>
     </section>
 
+    <section id="clicks">
+      <h2>Where clicks came from</h2>
+      <p class="muted">Reaching the download page and links that leave DesktopWiki.com, last 30 days. <span id="x-total"></span></p>
+      <div class="panel">
+        <h2>Top referrers</h2>
+        <p class="muted">The outside site the visit started from.</p>
+        <div class="tablewrap">
+          <table aria-label="Top referrers">
+            <thead><tr><th>From</th><th class="num">Clicks</th><th>What was clicked</th><th>Referring pages</th></tr></thead>
+            <tbody id="x-referrers"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Campaigns</h2>
+        <p class="muted">Visits that arrived on a link with utm_source, utm_medium or utm_campaign.</p>
+        <div class="tablewrap">
+          <table aria-label="Campaigns">
+            <thead><tr><th>Source / medium / campaign</th><th class="num">Clicks</th><th>What was clicked</th><th>Landing pages</th></tr></thead>
+            <tbody id="x-campaigns"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Landing pages</h2>
+        <p class="muted">The first DesktopWiki.com page of the visit.</p>
+        <div class="tablewrap">
+          <table aria-label="Landing pages">
+            <thead><tr><th>Landed on</th><th class="num">Clicks</th><th>What was clicked</th><th>Referrers</th></tr></thead>
+            <tbody id="x-landings"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Recent clicks</h2>
+        <p class="muted">The newest 100.</p>
+        <div class="tablewrap">
+          <table aria-label="Recent clicks">
+            <thead><tr><th>When</th><th>Clicked</th><th>On page</th><th>From</th><th>Landed on</th><th>Campaign</th></tr></thead>
+            <tbody id="x-recent"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="downloads">
       <h2>Downloads from GitHub</h2>
       <div class="tiles">
@@ -156,6 +203,8 @@
         <li>Installs come from the app's anonymous daily report (from 26.11.1002 on): one per Windows user on a PC, your own test copies included. Older versions don't report.</li>
         <li>"New installs" are installs whose first report was their first ever launch. Until the app release after 26.11.1002, an older install that updated is counted as new too.</li>
         <li>Website downloads count each person once a day: a one-way scramble of their IP address and browser with a secret that changes daily, so people can't be told apart across days and no IP address is kept. They start on November 10, 2026.</li>
+        <li>A click is someone reaching the download page or pressing a link that leaves DesktopWiki.com, so one person can count several times. Crawlers aren't counted. Clicks are kept 90 days, from the day this was added.</li>
+        <li>How a visit began is noted on its first page, for that browser tab. "Direct or hidden" means the browser named no other site (a typed address, a bookmark, an email or chat app, or a site that hides it).</li>
         <li>Downloads are GitHub's counts for each release's DesktopWiki.msi: the website's Download button, the app's updater and your own installs. They can't tell people apart.</li>
         <li>Retention counts from each install's first report. "Back in their second week" is installs that reported again 7 to 13 days after it; "a month later", 28 to 34 days after. Only installs first seen long enough ago are counted. Installs that updated from a version without reports count from the day they first reported.</li>
         <li>An install reports once a day, when it starts, so "up to date" and the "On it" columns use the version each install ran when it first started that day (or last restarted). "On it" means this release or a newer one, as the share of installs that reported that day. Columns are empty until that day has ended, and for days before reports began.</li>
@@ -239,6 +288,67 @@
       return tr;
     };
 
+    // Website clicks. Everything in them came from visitors' browsers, so it only ever goes in as text, and links only
+    // to http(s) addresses or the site's own paths.
+    const td = (cls) => { const c = document.createElement('td'); if (cls) c.className = cls; return c; };
+    const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+    const short = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    const refLink = (u) => (/^https?:\/\//.test(u) ? link(u, short(u)) : document.createTextNode('direct or hidden'));
+    const pageLink = (p) => (p && p.startsWith('/') ? link('https://desktopwiki.com' + p, p) : document.createTextNode(p || ''));
+    const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+    const clicked = (c) => (c.kind === 'download' ? 'Download' : c.target.replace(/\/$/, ''));
+    const campaign = (c) => [c.utm_source, c.utm_medium, c.utm_campaign].filter(Boolean).join(' / ');
+    const empty = (tbody, columns) => { const tr = document.createElement('tr'), c = td(); c.colSpan = columns; c.textContent = 'Nothing yet.'; tr.appendChild(c); tbody.replaceChildren(tr); };
+
+    // One row per keyOf(click): its clicks, what was clicked, and the most common other(click), as links.
+    function grouped(id, clicks, keyOf, keyCell, other, otherCell) {
+      const groups = {};
+      for (const c of clicks) {
+        const k = keyOf(c);
+        if (!k) continue;
+        const g = (groups[k] ||= { key: k, clicks: 0, what: new Map(), other: new Map() });
+        g.clicks++;
+        g.what.set(clicked(c), (g.what.get(clicked(c)) || 0) + 1);
+        if (other(c)) g.other.set(other(c), (g.other.get(other(c)) || 0) + 1);
+      }
+      const tbody = document.getElementById(id);
+      const top = (map, n) => [...map].sort((a, b) => b[1] - a[1]).slice(0, n);
+      const list = Object.values(groups).sort((a, b) => b.clicks - a.clicks).slice(0, 40);
+      if (!list.length) return empty(tbody, 4);
+      tbody.replaceChildren(...list.map((g) => {
+        const tr = document.createElement('tr'), name = td('wrapcell'), n = td('num'), what = td('wrapcell'), more = td('wrapcell');
+        name.appendChild(keyCell(g.key));
+        n.textContent = fmt.format(g.clicks);
+        what.textContent = top(g.what, 4).map(([k, v]) => `${k} ${fmt.format(v)}`).join(', ');
+        top(g.other, 3).forEach(([k, v], i) => more.append(i ? ', ' : '', otherCell(k), ` ${fmt.format(v)}`));
+        tr.append(name, n, what, more);
+        return tr;
+      }));
+    }
+
+    function drawClicks(clicks) {
+      const text = (v) => document.createTextNode(v);
+      const downloads = clicks.filter((c) => c.kind === 'download').length;
+      const count = (n, one) => `${fmt.format(n)} ${one}${n === 1 ? '' : 's'}`;
+      set('x-total', clicks.length ? `${count(clicks.length, 'click')}: ${count(downloads, 'download')}, ${count(clicks.length - downloads, 'link')}.` : '');
+      grouped('x-referrers', clicks, (c) => host(c.ref) || 'direct or hidden', text, (c) => c.ref, refLink);
+      grouped('x-campaigns', clicks, campaign, text, (c) => c.landing, pageLink);
+      grouped('x-landings', clicks, (c) => c.landing, pageLink, (c) => host(c.ref), text);
+      const tbody = document.getElementById('x-recent');
+      if (!clicks.length) return empty(tbody, 6);
+      tbody.replaceChildren(...clicks.slice(0, 100).map((c) => {
+        const tr = document.createElement('tr'), when = td(), what = td(), page = td(), from = td('wrapcell'), landed = td(), utm = td();
+        when.textContent = new Date(c.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+        what.textContent = clicked(c);
+        page.appendChild(pageLink(c.page));
+        from.appendChild(refLink(c.ref));
+        landed.appendChild(pageLink(c.landing));
+        utm.textContent = campaign(c);
+        tr.append(when, what, page, from, landed, utm);
+        return tr;
+      }));
+    }
+
     // Each release's DesktopWiki.msi downloads and size, as the Worker's /api gives them.
     async function githubReleases() {
       const releases = [];
@@ -280,6 +390,8 @@
       bars(document.getElementById('c-site'), site.map((r) => ({
         label: day(r.day), value: r.people, tip: `${day(r.day)}: ${fmt.format(r.people)} people, ${fmt.format(r.clicks)} clicks`,
       })));
+
+      drawClicks(data.clicks || []);
 
       const rel = [...data.releases].sort((a, b) => a.published.localeCompare(b.published));
       const total = rel.reduce((s, r) => s + r.downloads, 0);

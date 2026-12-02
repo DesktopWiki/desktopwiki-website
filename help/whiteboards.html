@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whiteboards - DesktopWiki</title>
+  <meta name="description" content="Sticky notes, shapes and sections on a board, drawn by everyone at once.">
+  <link rel="canonical" href="https://desktopwiki.com/help/whiteboards.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DesktopWiki">
+  <meta property="og:title" content="Whiteboards - DesktopWiki">
+  <meta property="og:description" content="Sticky notes, shapes and sections on a board, drawn by everyone at once.">
+  <meta property="og:url" content="https://desktopwiki.com/help/whiteboards.html">
+  <meta property="og:image" content="https://desktopwiki.com/features/img/wiki-light.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="DesktopWiki&#39;s Household space with its page tree and the page The furnace.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Whiteboards - DesktopWiki">
+  <meta name="twitter:description" content="Sticky notes, shapes and sections on a board, drawn by everyone at once.">
+  <meta name="twitter:image" content="https://desktopwiki.com/features/img/wiki-light.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://desktopwiki.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Help",
+      "item": "https://desktopwiki.com/help/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Whiteboards",
+      "item": "https://desktopwiki.com/help/whiteboards.html"
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/png" href="../dw-logo-96.png">
+  <link rel="apple-touch-icon" href="../dw-logo-180.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    // Set the theme before the page draws, so it never flashes the wrong one.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="../theme.js" defer></script>
+</head>
+<body>
+  <!-- Written by tools/Build-HelpSite.ps1 in the desktopwiki repository from src/DesktopWiki/web/help/articles.json. Change the article there, not here. -->
+  <header class="hero hero-small">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="../">
+          <img src="../dw-logo-96.png" width="40" height="40" alt="">
+          <span>DesktopWiki</span>
+        </a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+          <span class="icon" aria-hidden="true">&#9790;</span><span class="label">Dark mode</span>
+        </button>
+      </div>
+      <p class="crumb"><a href="./">Help</a> &rsaquo; Whiteboards</p>
+      <h1>Whiteboards</h1>
+      <p class="lede lede-under">Sticky notes, shapes and sections on a board, drawn by everyone at once.</p>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <p class="muted">Last updated Dec 2, 2026</p>
+    <p>A whiteboard is a page that holds one big board. Make one from the <strong>+</strong> beside the page tree or the <strong>⋯</strong> beside Create, then pick <strong>Whiteboard</strong>. It opens with sticky notes ready: click where one goes and type.</p><p>On a whiteboard's page, <strong>Edit whiteboard</strong> opens the board. The bar has the tools (select, the hand, pen, lines and arrows, shapes, text, sticky notes, sections and stickers), colors, undo, zoom, templates for an empty board and a timer. <strong>Done</strong> saves the board as a new version of the page.</p><h2>Drawing together</h2><p>Everyone who has the board open draws on it at the same time. You see the others' initials in the bar and their pointers on the board with their names, and what they add or move shows up as they do it. If two people move the same note at once, it ends where the last one put it. Undo takes back only your own changes.</p><p>When one of you clicks <strong>Done</strong>, the board is saved with everyone's changes, and the others are told. They keep drawing, and their Done saves again. <strong>Cancel</strong> just leaves the board while others are still on it.</p><h2>The timer and voting</h2><p>When you draw together, the <strong>Timer</strong> runs for everyone: pick the minutes and the countdown shows on every board, ending with a chime. To decide something, click <strong>Vote</strong>: everyone gets 3 votes, and a round <strong>+</strong> on each sticky note gives yours (click it again to take it back). Nobody sees the others' votes until someone clicks <strong>End voting</strong>; then each note shows its votes for everyone. <strong>Close the results</strong> clears them.</p>
+    <p>Still stuck? Write to <a href="mailto:support@desktopwiki.com">support@desktopwiki.com</a>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
+      <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7148a318f96e41529fcc2a9a115c41bf"}'></script>
+</body>
+</html>

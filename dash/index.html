@@ -76,6 +76,21 @@
         <div class="tile"><span class="label">Active, last 7 days</span><span class="big" id="t-week">—</span><span class="muted">Started at least once</span></div>
         <div class="tile"><span class="label">Active, last 30 days</span><span class="big" id="t-month">—</span><span class="muted">Started at least once</span></div>
       </div>
+      <h2>Wikis people actually use</h2>
+      <p class="muted" id="u-telling">&nbsp;</p>
+      <div class="tiles">
+        <div class="tile"><span class="label">Used today</span><span class="big" id="u-today">—</span><span class="muted">Someone used it in the day before today's report</span></div>
+        <div class="tile"><span class="label">Used, last 7 days</span><span class="big" id="u-week">—</span><span class="muted">Someone used it at least once</span></div>
+        <div class="tile"><span class="label">Used, last 30 days</span><span class="big" id="u-month">—</span><span class="muted">Someone used it at least once</span></div>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h2>Wikis used each day</h2>
+          <div class="legend"><span><i style="background:var(--accent)"></i>Used by someone</span><span><i style="background:var(--accent-2)"></i>Running, nobody used it</span></div>
+          <div class="chart" id="c-used"></div>
+        </div>
+        <div class="panel"><h2>People using each wiki</h2><p class="muted">The most any day's report said, last 30 days</p><div class="bars" id="b-people"></div></div>
+      </div>
       <div class="panel">
         <h2>Active installs each day</h2>
         <div class="legend"><span><i style="background:var(--accent)"></i>Active</span><span><i style="background:var(--accent-2)"></i>New installs</span></div>
@@ -201,6 +216,7 @@
       <summary>What these numbers count</summary>
       <ul>
         <li>Installs come from the app's anonymous daily report (from 26.11.1002 on): one per Windows user on a PC, your own test copies included. Older versions don't report.</li>
+        <li>"Used" means at least one account signed in, came back to the wiki or opened a page in the 24 hours before that day's report. Reports say this only as a range (nobody, 1, 2 to 5, 6 to 20, 21 or more), never who. The wiki's server runs all day whether anyone opens it, so "active" alone says only that the PC was on.</li>
         <li>"New installs" are installs whose first report was their first ever launch. Until the app release after 26.11.1002, an older install that updated is counted as new too.</li>
         <li>Website downloads count each person once a day: a one-way scramble of their IP address and browser with a secret that changes daily, so people can't be told apart across days and no IP address is kept. They start on November 10, 2026.</li>
         <li>A click is someone reaching the download page or pressing a link that leaves DesktopWiki.com, so one person can count several times. Crawlers aren't counted. Clicks are kept 90 days, from the day this was added.</li>
@@ -377,6 +393,18 @@
         label: day(r.day), value: r.active, extra: fresh[r.day]?.fresh ?? 0,
         tip: `${day(r.day)}: ${fmt.format(r.active)} active, ${fmt.format(fresh[r.day]?.fresh ?? 0)} new, ${fmt.format(fresh[r.day]?.existing ?? 0)} updated and seen first`,
       })));
+      const u = data.used || { today: 0, week: 0, month: 0, telling_week: 0 };
+      set('u-today', fmt.format(u.today)); set('u-week', fmt.format(u.week)); set('u-month', fmt.format(u.month));
+      set('u-telling', u.telling_week
+        ? `Of the ${fmt.format(u.telling_week)} installs seen in the last 7 days that are new enough to tell (releases after 26.12.0102).`
+        : 'Starts counting with the first release after 26.12.0102; older versions only say they are running.');
+      const telling = (data.daily || []).filter((r) => r.told > 0);
+      bars(document.getElementById('c-used'), telling.map((r) => ({
+        label: day(r.day), value: r.told, extra: r.used,
+        tip: `${day(r.day)}: ${fmt.format(r.used)} used by someone, ${fmt.format(r.told - r.used)} running with nobody using it`,
+      })), { color: 'var(--accent-2)', extraColor: 'var(--accent)' }); // the used part drawn over the bottom of each day's bar
+      const people = { '0': 'Nobody', '1': '1 person', '2-5': '2 to 5 people', '6-20': '6 to 20 people', '21+': '21 or more' };
+      list(document.getElementById('b-people'), (data.people || []).map((r) => ({ label: people[r.people] || r.people, value: r.installs })));
       list(document.getElementById('b-versions'), data.versions.map((r) => ({ label: r.version, value: r.installs })));
       const edition = (w) => (Number(w.split('.')[2]) >= 22000 ? 'Windows 11' : 'Windows 10');
       list(document.getElementById('b-windows'), data.windows.map((r) => ({ label: `${edition(r.windows)} (${r.windows.split('.')[2]})`, value: r.installs })));

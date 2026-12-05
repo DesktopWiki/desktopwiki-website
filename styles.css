@@ -103,7 +103,8 @@ pre code { padding: 0; background: none; }
   font-size: 1.25rem;
 }
 
-.brand img { border-radius: 9px; display: block; }
+/* The folded-paper W of 12/5/2026 has its own navy outline and no tile, so nothing rounds or clips it. */
+.brand img { display: block; }
 
 .theme-toggle {
   display: inline-flex;

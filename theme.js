@@ -1,39 +1,46 @@
-// Light/dark toggle. The initial theme is set by the inline script in <head>.
+// Color theme switch: System (the default), Light or Dark, the same switch as browsedark.com.
+// The choice is kept in this browser; System follows the computer's setting, even when it changes.
 (function () {
+  var key = 'theme';
   var root = document.documentElement;
-  var btn = document.getElementById('theme-toggle');
-  if (!btn) return;
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  var choice = 'system';
+  try {
+    var saved = localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') choice = saved;
+  } catch (e) {}
 
-  function render() {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    // The button offers the mode you'd switch to.
-    btn.querySelector('.icon').textContent = dark ? '☀' : '☾';
-    btn.querySelector('.label').textContent = dark ? 'Light mode' : 'Dark mode';
-    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  function apply() {
+    var theme = choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-theme-choice', choice);
+    var buttons = document.querySelectorAll('[data-theme-set]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-theme-set') === choice));
+    }
   }
 
-  btn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    render();
-  });
-
-  // Follow the system setting until the visitor picks one.
-  if (window.matchMedia) {
-    var mq = matchMedia('(prefers-color-scheme: dark)');
-    var onChange = function (e) {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (err) {}
-      if (saved) return;
-      root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-      render();
-    };
-    if (mq.addEventListener) mq.addEventListener('change', onChange);
-    else if (mq.addListener) mq.addListener(onChange);
+  function wire() {
+    var buttons = document.querySelectorAll('[data-theme-set]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        choice = this.getAttribute('data-theme-set');
+        try {
+          if (choice === 'system') localStorage.removeItem(key);
+          else localStorage.setItem(key, choice);
+        } catch (e) {}
+        apply();
+      });
+    }
+    apply();
   }
 
-  render();
+  apply();
+  var follow = function () { if (choice === 'system') apply(); };
+  if (media.addEventListener) media.addEventListener('change', follow);
+  else if (media.addListener) media.addListener(follow);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
 })();
 
 // Click counting: reaching the download page, or pressing a link that leaves DesktopWiki.com, sends a short note to

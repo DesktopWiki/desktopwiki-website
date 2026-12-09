@@ -62,6 +62,7 @@
   <script src="../theme.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <!-- Written by tools/Build-HelpSite.ps1 in the desktopwiki repository from src/DesktopWiki/web/help/articles.json. Change the article there, not here. -->
   <header class="hero hero-small">
     <div class="wrap">
@@ -82,7 +83,7 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <p class="muted">Last updated Nov 26, 2026</p>
     <p>Open <strong>Network → Family PCs</strong> and add a PC by its name. On that PC, sign in to Windows as an administrator, open the PC's page, download <strong>DesktopWiki Helper</strong>, open it and paste the setup code. The helper runs as a Windows service, so it backs up even when no one is signed in, and a child on a standard account can't stop it.</p><p>Choose whose folders (Desktop, Documents, Pictures and more), how often, how much room the PC may use, and how long old versions and deleted files are kept. Only changed files are sent, and each file's contents are kept once. You're told on the bell when a PC hasn't backed up in its time, when it's full, and when files were put back.</p><p><strong>Browse and restore files</strong> shows a PC's folders as they are now or as they were on a day, and the files deleted since. Download a file or a folder (.zip), or have the helper put it back on the PC, in a new folder or where it was. The backups are on the wiki's PC only: keep that PC's own backups elsewhere too.</p>
     <p>Still stuck? Write to <a href="mailto:support@desktopwiki.com">support@desktopwiki.com</a>.</p>
@@ -91,7 +92,7 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
+      <nav aria-label="Site"><a href="../help/">Help</a><a href="mailto:support@desktopwiki.com">Support</a><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
     </div>
   </footer>
   <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->

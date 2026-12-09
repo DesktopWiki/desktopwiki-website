@@ -62,6 +62,7 @@
   <script src="../theme.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="hero hero-small">
     <div class="wrap">
       <div class="topbar">
@@ -81,7 +82,7 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <h2 id="quickest">The quickest fix: pick another port</h2>
     <p>DesktopWiki starts on ports 80 and 443, so addresses need no port number (<code>https://your-pc/</code>), but it works on any port from 1024 to 65535 just as well. <strong>8090</strong> is the usual choice when another program has 443: a new wiki moves there by itself, and its address becomes <code>https://your-pc:8090/</code>.</p>
     <ul>
@@ -131,7 +132,7 @@ Set-Service W3SVC -StartupType Disabled</code></pre>
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
+      <nav aria-label="Site"><a href="../help/">Help</a><a href="mailto:support@desktopwiki.com">Support</a><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
     </div>
   </footer>
   <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->

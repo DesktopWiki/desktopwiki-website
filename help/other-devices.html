@@ -62,6 +62,7 @@
   <script src="../theme.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <!-- Written by tools/Build-HelpSite.ps1 in the desktopwiki repository from src/DesktopWiki/web/help/articles.json. Change the article there, not here. -->
   <header class="hero hero-small">
     <div class="wrap">
@@ -82,7 +83,7 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <p class="muted">Last updated Nov 30, 2026</p>
     <p>Open your profile menu and choose <strong>Set up another device</strong>. It shows the wiki's address and how to trust its certificate on that device, so the browser doesn't warn about it. On a phone you can then add the wiki to the home screen, where it opens like an app, or install the <strong>DesktopWiki</strong> app from Google Play.</p><h2>"This site can't be reached" on a newer Android phone</h2><p>Newer Android phones ask before Chrome may reach devices on your home network, and the wiki's PC is one of them. The first time, Chrome asks <strong>Connect to nearby devices?</strong>: tap <strong>Continue</strong>, then <strong>Allow</strong>. Android's own question that follows sounds alarming (it asks to let Chrome find, connect to and tell the position of nearby devices), so it's easy to tap <strong>Don't allow</strong> by mistake, but it's what lets Chrome reach the wiki's PC: choose <strong>Allow</strong>. Until then, the wiki shows <em>This site can't be reached</em> with <code>ERR_LOCAL_NETWORK_PERMISSION_MISSING</code>, and the DesktopWiki app opens it with Chrome's address bar instead of full screen.</p><p>If <strong>Continue</strong> opens Chrome's <strong>App info</strong> instead (it does once <strong>Don't allow</strong> has been tapped), tap <strong>Permissions</strong>, then <strong>Nearby devices</strong> (under <em>Not allowed</em>) and <strong>Allow</strong>. Or open the phone's <strong>Settings → Apps → Chrome → Permissions → Nearby devices</strong>, choose <strong>Allow</strong>, then open the wiki again. (On a phone whose browser isn't Chrome, allow that browser the same way.)</p>
     <p>Still stuck? Write to <a href="mailto:support@desktopwiki.com">support@desktopwiki.com</a>.</p>
@@ -91,7 +92,7 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
+      <nav aria-label="Site"><a href="../help/">Help</a><a href="mailto:support@desktopwiki.com">Support</a><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
     </div>
   </footer>
   <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->

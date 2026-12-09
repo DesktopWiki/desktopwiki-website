@@ -62,6 +62,7 @@
   <script src="../theme.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <!-- Written by tools/Build-HelpSite.ps1 in the desktopwiki repository from src/DesktopWiki/web/help/articles.json. Change the article there, not here. -->
   <header class="hero hero-small">
     <div class="wrap">
@@ -82,7 +83,7 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <p class="muted">Last updated Nov 30, 2026</p>
     <p>Admins change these in <strong>Configuration</strong>.</p><ul><li><strong>General configuration → Pages:</strong> <strong>Let people react to pages</strong> turns the emoji under pages on or off for everyone (reactions already given come back when it's on again), and <strong>New pages start at</strong> picks the usual width or full width. Each page can still be changed from its ⋯ menu.</li><li><strong>General configuration → Header and footer for every page:</strong> text above and below every page, printout and PDF, in Confluence's wiki markup (<code>*bold*</code>, <code>[a link|https://example.com]</code>, <code>{info}…{info}</code>). A space with its own header or footer (its Space settings → Details) shows that one instead.</li><li><strong>Message for everyone:</strong> a message at the top of everyone's homepage until each person dismisses it. Give it a <strong>First day</strong> to post it ahead of time, a <strong>Last day</strong> to have it go by itself, and check <strong>Also show it across the top of every page</strong> for something everyone must see, like planned downtime.</li><li><strong>Statistics:</strong> each space's pages, posts and files, with <strong>Download this table as a spreadsheet (CSV)</strong>; the <strong>Largest files</strong>, each opening its page's files so you can delete what's no longer needed; and <strong>Inserted in pages</strong>, the lists and included pages put in pages from the editor's Insert menu, with the pages that have each.</li></ul>
     <p>Still stuck? Write to <a href="mailto:support@desktopwiki.com">support@desktopwiki.com</a>.</p>
@@ -91,7 +92,7 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
+      <nav aria-label="Site"><a href="../help/">Help</a><a href="mailto:support@desktopwiki.com">Support</a><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
     </div>
   </footer>
   <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->

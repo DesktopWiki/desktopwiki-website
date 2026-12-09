@@ -57,6 +57,7 @@
   <script src="theme.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="hero hero-small">
     <div class="wrap">
       <div class="topbar">
@@ -74,8 +75,9 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <p>DesktopWiki.msi should start downloading in a moment. If it doesn&rsquo;t, <a id="msi" data-download href="https://dw-get.icy-dew-0ef5.workers.dev/">download it here</a>.</p>
+    <p id="release" hidden></p>
     <p>Run it on the PC that will hold the wiki; it needs an administrator, because it opens the wiki&rsquo;s port in Windows Firewall. You need Windows 10 (version 1809 or later), Windows 11, or Windows Server 2019 or later, 64-bit. When it finishes, setup opens in your browser. To look around first, choose <em>Try the demo first</em> there.</p>
     <p><a href="./#requirements">Requirements</a> &middot; <a href="./">Back to the home page</a></p>
   </main>
@@ -83,10 +85,27 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="license.html">License and refunds</a></nav>
+      <nav aria-label="Site"><a href="help/">Help</a><a href="mailto:support@desktopwiki.com">Support</a><a href="privacy.html">Privacy</a><a href="license.html">License and refunds</a></nav>
     </div>
   </footer>
 
+  <script>
+    // The version, date and size of the newest release, read from GitHub (the same place the download goes).
+    // If GitHub doesn't answer, the line stays hidden.
+    fetch('https://api.github.com/repos/DesktopWiki/desktopwiki-releases/releases/latest')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel) return;
+        var msi = (rel.assets || []).filter(function (a) { return a.name === 'DesktopWiki.msi'; })[0];
+        var line = 'Version ' + String(rel.tag_name || '').replace(/^v/, '');
+        if (rel.published_at) line += ', released ' + new Date(rel.published_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        if (msi) line += ', ' + (msi.size / 1048576).toFixed(1) + ' MB';
+        var p = document.getElementById('release');
+        p.textContent = line + '.';
+        p.hidden = false;
+      })
+      .catch(function () {});
+  </script>
   <script>
     // This page exists so a visit to it counts a Download click (the analytics count page views only). The installer
     // starts a moment later, which gives the page view time to be sent; the link above is there if it doesn't.

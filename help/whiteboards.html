@@ -62,6 +62,7 @@
   <script src="../theme.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <!-- Written by tools/Build-HelpSite.ps1 in the desktopwiki repository from src/DesktopWiki/web/help/articles.json. Change the article there, not here. -->
   <header class="hero hero-small">
     <div class="wrap">
@@ -82,7 +83,7 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <p class="muted">Last updated Dec 2, 2026</p>
     <p>A whiteboard is a page that holds one big board. Make one from the <strong>+</strong> beside the page tree or the <strong>⋯</strong> beside Create, then pick <strong>Whiteboard</strong>. It opens with sticky notes ready: click where one goes and type.</p><p>On a whiteboard's page, <strong>Edit whiteboard</strong> opens the board. The bar has the tools (select, the hand, pen, lines and arrows, shapes, text, sticky notes, sections and stickers), colors, undo, zoom, templates for an empty board and a timer. <strong>Done</strong> saves the board as a new version of the page.</p><h2>Drawing together</h2><p>Everyone who has the board open draws on it at the same time. You see the others' initials in the bar and their pointers on the board with their names, and what they add or move shows up as they do it. If two people move the same note at once, it ends where the last one put it. Undo takes back only your own changes.</p><p>When one of you clicks <strong>Done</strong>, the board is saved with everyone's changes, and the others are told. They keep drawing, and their Done saves again. <strong>Cancel</strong> just leaves the board while others are still on it.</p><h2>The timer and voting</h2><p>When you draw together, the <strong>Timer</strong> runs for everyone: pick the minutes and the countdown shows on every board, ending with a chime. To decide something, click <strong>Vote</strong>: everyone gets 3 votes, and a round <strong>+</strong> on each sticky note gives yours (click it again to take it back). Nobody sees the others' votes until someone clicks <strong>End voting</strong>; then each note shows its votes for everyone. <strong>Close the results</strong> clears them.</p>
     <p>Still stuck? Write to <a href="mailto:support@desktopwiki.com">support@desktopwiki.com</a>.</p>
@@ -91,7 +92,7 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
+      <nav aria-label="Site"><a href="../help/">Help</a><a href="mailto:support@desktopwiki.com">Support</a><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
     </div>
   </footer>
   <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->

@@ -448,6 +448,8 @@ footer {
   .topbar { margin-bottom: 28px; }
   .hero h1 { font-size: 1.6rem; }
   .split { grid-template-columns: 1fr; }
+  /* The hero's jump links: on a phone keep only the main ones, so they don't wrap into five rows. */
+  .actions .minor { display: none; }
 }
 
 /* Wide screens. Below 1280px nothing here applies, so phones and laptops look as before.
@@ -466,7 +468,8 @@ footer {
 }
 
 @media (min-width: 1280px) {
-  .wrap { max-width: none; padding: 0 clamp(24px, 3vw, 72px); }
+  /* Capped and centered, so on a 2560px screen the page doesn't hug the left edge. */
+  .wrap { max-width: 1920px; padding: 0 clamp(24px, 3vw, 72px); }
   .hero h1 { font-size: 2.5rem; max-width: 1200px; }
   .shot.hero-shot { max-width: 1400px; }
   .hero-rule, .mini-shots { max-width: 1400px; }
@@ -499,3 +502,7 @@ footer {
 .theme-switch button[aria-pressed="true"] { background: var(--accent); color: #1e2333; }
 .theme-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-switch svg { width: 18px; height: 18px; }
+
+/* Skip to content: hidden until Tab reaches it, first thing on every page. */
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 8px 14px; background: #fff; color: #0b2545; font-weight: 600; border-radius: 0 0 6px 0; }
+.skip:focus { left: 0; }

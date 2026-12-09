@@ -62,6 +62,7 @@
   <script src="../theme.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <!-- Written by tools/Build-HelpSite.ps1 in the desktopwiki repository from src/DesktopWiki/web/help/articles.json. Change the article there, not here. -->
   <header class="hero hero-small">
     <div class="wrap">
@@ -82,7 +83,7 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <p class="muted">Last updated Dec 8, 2026</p>
     <p>ChatGPT, Claude and Grok can work with your wiki from their websites and apps: find and sum up pages, answer questions from what you wrote, and suggest changes for you to apply. You connect each one by signing in to the wiki, so there's no key to copy. The app sees only what you can see, never your vaults or the spaces you keep away from AI agents.</p><h2>What you need first</h2><p>These apps run on their makers' servers, so they reach your wiki over the internet. An admin opens the wiki to the internet in <strong>Configuration &rarr; Open to the internet</strong>. Signing in from outside your home needs two-step sign-in, so turn it on under <strong>Your account</strong> if you haven't. (Claude Code and Codex on a PC at home use an AI key instead, and need neither.)</p><h2>Find the connector address</h2><p>Go to <strong>Your account &rarr; AI agents</strong>. The <strong>Connect ChatGPT, Claude or Grok</strong> section shows the address to give the app, like <code>https://k7f2q9.away.desktopwiki.net/mcp</code>. Copy it.</p><h2>Add it to the app</h2><ul><li><strong>Claude</strong> (claude.ai and the Claude apps): <strong>Settings &rarr; Connectors &rarr; Add custom connector</strong>. Name it DesktopWiki, paste the address, choose <strong>Add</strong>, then <strong>Connect</strong>.</li><li><strong>ChatGPT</strong>: <strong>Settings &rarr; Apps &amp; Connectors &rarr; Advanced settings</strong> and turn on <strong>Developer mode</strong>. Then choose <strong>Create</strong>, name it DesktopWiki, paste the address, leave Authentication on OAuth, and create it. If you don't see Developer mode, your ChatGPT plan may not have it yet.</li><li><strong>Grok</strong> (grok.com): <strong>Settings &rarr; Connectors &rarr; Custom connector</strong>, and paste the address.</li></ul><p>Each app's menus change from time to time; look for custom connectors or MCP in its settings.</p><h2>Sign in and choose what it may do</h2><p>The app opens your wiki's sign-in page. Sign in if you need to, and the wiki shows which app is asking and where you'll go back to. Choose what the app may do, as for an AI key: with <strong>Propose only</strong> (the default) everything it suggests waits on your <strong>Proposals</strong> page until you apply or decline it; with <strong>Act directly</strong> its changes happen at once, listed in <strong>AI activity</strong> with Undo. Type your password and choose <strong>Connect</strong>, and you're back in the app, connected. <strong>Cancel</strong> sends you back without connecting.</p><p>If the page says the link names an app the wiki doesn't know, or an address the app didn't give, nothing was sent anywhere. Add the wiki to the app again.</p><h2>Change it or disconnect</h2><p>The app is listed under <strong>Your account &rarr; AI agents</strong> as a connected app, with when it was last used. Change what it may do there, or choose <strong>Revoke</strong> to disconnect it at once. The app stays signed in by itself until you do. If the wiki is restored from a backup, connected apps sign in again.</p>
     <p>Still stuck? Write to <a href="mailto:support@desktopwiki.com">support@desktopwiki.com</a>.</p>
@@ -91,7 +92,7 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
+      <nav aria-label="Site"><a href="../help/">Help</a><a href="mailto:support@desktopwiki.com">Support</a><a href="../privacy.html">Privacy</a><a href="../license.html">License and refunds</a></nav>
     </div>
   </footer>
   <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->

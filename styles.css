@@ -475,7 +475,11 @@ footer {
   .tiers, .savings { max-width: 1240px; }
   .feature-page .shot { max-width: 1400px; }
   /* Feature pages: as many columns of features as fit. */
-  .feature-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 0 40px; align-items: start; }
+  .feature-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 0 40px; align-items: start; grid-auto-flow: row dense; }
+  /* A feature with a picture takes a whole row: its words on the left, the picture on the right. */
+  .feature-item.with-shot { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(300px, 1fr) 2fr; gap: 0 40px; align-items: start; }
+  .feature-item.with-shot > :not(.shot) { grid-column: 1; }
+  .feature-item.with-shot > .shot { grid-column: 2; grid-row: 1 / span 8; margin: 4px 0 0; }
 }
 
 /* 4K at 100% Windows scaling: enlarge a little so the print isn't tiny, still leaving room for about 9 cards. */

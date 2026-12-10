@@ -56,12 +56,16 @@
     td.wrapcell { white-space: normal; overflow-wrap: anywhere; min-width: 180px; }
     a { color: var(--accent); }
     #error { color: #c42b1c; }
+    .activity { background: var(--surface); border: 1px solid var(--accent-2); border-left: 6px solid var(--accent-2); border-radius: 8px; padding: 12px 16px; }
+    .activity strong { display: block; font-size: 1.05rem; }
+    .activity ul { margin: 4px 0 0; padding-left: 20px; }
     details summary { cursor: pointer; }
     details ul { color: var(--muted); font-size: 0.88rem; max-width: 75ch; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div id="activity" class="activity" role="status" hidden></div>
     <header>
       <h1>DesktopWiki stats</h1>
       <span class="muted" id="asof">Loading…</span>
@@ -495,9 +499,24 @@
         return row(cells);
       }));
       set('asof', 'As of ' + new Date(data.as_of).toLocaleString('en-US'));
+      // "Increased activity": the Worker's rule (activity.js) fired for one or more signals in the 7 days ending yesterday.
+      const box = document.getElementById('activity');
+      const flags = (data.activity && data.activity.flags) || [];
+      box.hidden = !flags.length;
+      box.replaceChildren();
+      if (flags.length) {
+        const head = document.createElement('strong');
+        head.textContent = 'Increased activity';
+        const ul = document.createElement('ul');
+        for (const f of flags) { const li = document.createElement('li'); li.textContent = f.text; ul.append(li); }
+        const note = document.createElement('span');
+        note.className = 'muted';
+        note.textContent = `The 7 days ending ${new Date(data.activity.week_ending + 'T12:00:00').toLocaleDateString('en-US')} against the average of the 4 weeks before.`;
+        box.append(head, ul, note);
+      }
     }
 
-    fetch('api', { cache: 'no-store' })
+    fetch('api' + location.search, { cache: 'no-store' })
       .then((r) => { if (!r.ok) throw new Error(r.status === 403 ? 'Sign in through Cloudflare Access to see the numbers.' : `The numbers didn't load (${r.status}).`); return r.json(); })
       .then(async (d) => {
         // GitHub often refuses the Worker (it limits requests from Cloudflare's shared addresses); then this browser

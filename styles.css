@@ -518,3 +518,5 @@ footer {
   .topbar { flex-wrap: wrap; }
   .topnav { order: 3; width: 100%; margin-left: 0; gap: 6px 16px; font-size: .95rem; }
 }
+footer .footer-row nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+footer .footer-row nav a { margin-right: 0; }

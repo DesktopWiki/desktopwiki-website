@@ -524,3 +524,38 @@ footer .footer-row nav a { margin-right: 0; }
 .android-note.android-doc { color: inherit; margin: 18px 0; }
 .play-badge { display: inline-block; line-height: 0; margin-left: -10px; }
 .play-badge img { display: block; height: 60px; width: auto; }
+
+/* Home page (2026-12-11 redesign): a few cards per section in even rows, four pictures for the four parts,
+   and a closing block. The full list of features lives on features/. */
+.grid.grid-home { grid-template-columns: 1fr; }
+@media (min-width: 600px) { .grid.grid-home { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) {
+  .grid.grid-home { grid-template-columns: repeat(4, 1fr); }
+  .grid.grid-home.grid-three { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1280px) { .grid.grid-home { max-width: 1400px; } }
+.grid-home + .section-more { margin: 18px 0 0; }
+
+.pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (min-width: 1024px) { .pillars { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+@media (min-width: 1280px) { .pillars { max-width: 1400px; } }
+.pillar { display: block; color: inherit; text-decoration: none; border-radius: 8px; }
+.pillar img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 10px; }
+.pillar h3 { margin: 0 0 4px; }
+.pillar p { margin: 0; color: var(--muted); }
+.pillar:hover h3 { color: var(--link); }
+.pillar:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+[data-theme="dark"] .pillar .shot-light, [data-theme="light"] .pillar .shot-dark { display: none; }
+@media (max-width: 600px) { .pillar p { font-size: 0.9rem; } }
+
+.split.split-three { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .split.split-three { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1280px) { .split.split-three { max-width: 1400px; } }
+
+.closing { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 8px; padding: 24px 28px; }
+.closing p { max-width: 760px; }
+.closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-bottom: 0; }
+.closing-actions .button { color: #1c2563; }
+
+.jump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
+.jump a { color: var(--hero-text); }

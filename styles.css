@@ -559,3 +559,6 @@ footer .footer-row nav a { margin-right: 0; }
 
 .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
 .jump a { color: var(--hero-text); }
+/* Three-card rows: one column on narrow screens, three side by side from 760px, never 2 + 1. */
+@media (min-width: 600px) and (max-width: 759px) { .grid.grid-home.grid-three { grid-template-columns: 1fr; } }
+@media (min-width: 760px) { .grid.grid-home.grid-three { grid-template-columns: repeat(3, 1fr); } }

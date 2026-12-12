@@ -113,7 +113,7 @@
       <li>whether it&rsquo;s a new installation;</li>
       <li>roughly how many people used the wiki in the day before, as a range (none, 1, 2 to 5, 6 to 20, or 21 or more). It never says who: no names, accounts or anything that tells people apart.</li>
     </ul>
-    <p>It never contains your wiki&rsquo;s name, pages, files, accounts, names, email addresses or your computer&rsquo;s name. We use the reports only as totals: how many installations there are, how many are in use and actually used by someone, and which versions of DesktopWiki and Windows they run. The reports go to a counter we run on Cloudflare; your IP address reaches Cloudflare to deliver the report but isn&rsquo;t stored with it. We keep reports for up to 400 days and never sell or share them.</p>
+    <p>It never contains your wiki&rsquo;s name, pages, files, accounts, names, email addresses or your computer&rsquo;s name. We use the reports only as totals: how many installations there are, how many are in use and actually used by someone, and which versions of DesktopWiki and Windows they run. The reports go to a counter we run on Cloudflare; your IP address reaches Cloudflare to deliver the report but is never stored. To count how many different networks (homes or offices) the installations report from, the report keeps a salted one-way hash of the network part of that address, which can&rsquo;t be turned back into the address and is deleted with the report. We keep reports for up to 400 days and never sell or share them.</p>
     <p>To turn them off, an administrator clears <strong>Send anonymous usage statistics</strong> in <strong>Configuration &rarr; Usage statistics</strong>.</p>
 
     <h2>Help and feedback</h2>
